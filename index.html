@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Ganti height jadi min-height */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            max-width: 400px; /* Lebar container lebih besar */
+            z-index: 10;
+            position: relative;
+            margin: 20px; /* Tambahkan margin agar tidak terlalu mepet */
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d81b60;
+            font-size: 3.5rem; /* Ukuran h1 lebih besar */
+            margin: 10px 0 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .photo-frame {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .message {
+            font-size: 1.1rem; /* Ukuran font pesan lebih besar */
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .btn-love {
+            background: #ff4081;
+            color: white;
+            border: none;
+            padding: 14px 30px; /* Tombol lebih besar */
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: 0.3s transform, 0.3s background;
+            animation: pulse 2s infinite;
+        }
+
+        .btn-love:hover {
+            transform: scale(1.08);
+            background: #e91e63;
+        }
+
+/* Styling Kue Baru yang Lebih Estetik */
+        .cake-container {
+            margin-top: 50px;
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin-left: auto;
+            margin-right: auto;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .cake-container:hover {
+            transform: scale(1.1);
+        }
+
+        /* Tingkat Bawah */
+        .cake-bottom {
+            width: 140px;
+            height: 50px;
+            background: #f48fb1;
+            position: absolute;
+            bottom: 0;
+            left: 5px;
+            border-radius: 5px 5px 2px 2px;
+            box-shadow: inset 0 -5px 0 rgba(0,0,0,0.1);
+        }
+
+        /* Tingkat Atas */
+        .cake-top-tier {
+            width: 100px;
+            height: 40px;
+            background: #f8bbd0;
+            position: absolute;
+            bottom: 50px;
+            left: 25px;
+            border-radius: 5px 5px 0 0;
+        }
+
+        /* Krim Meleleh (Icing) */
+        .icing-drip {
+            width: 100%;
+            height: 15px;
+            background: #fff;
+            position: absolute;
+            top: 0;
+            border-radius: 20px 20px 10px 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .icing-drip::after {
+            content: '';
+            position: absolute;
+            width: 10px; height: 15px;
+            background: #fff;
+            left: 15px; top: 10px;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 25px -2px 0 #fff, 55px 2px 0 #fff;
+        }
+
+        /* Lilin */
+        .candle {
+            position: absolute;
+            width: 8px;
+            height: 35px;
+            background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ff4081 5px, #ff4081 10px);
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .flame {
+            position: absolute;
+            width: 14px;
+            height: 20px;
+            background: radial-gradient(circle at bottom, #ffeb3b, #ff9800);
+            border-radius: 50% 50% 20% 20%;
+            top: -48px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flicker 0.6s infinite alternate;
+            filter: drop-shadow(0 0 10px rgba(255, 152, 0, 0.8));
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 0.8; }
+            100% { transform: translateX(-50%) scale(1.1) rotate(2deg); opacity: 1; }
+        }
+
+        /* Pesan Tersembunyi */
+        #secretMessage {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-size: 1.1rem;
+            color: #333;
+            line-height: 1.6;
+            display: none; /* Awalnya tersembunyi */
+            animation: fadeInScale 0.7s ease-out;
+        }
+
+        /* Animasi Balon di Background */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 30px;
+            height: 40px;
+            background: #ff80ab;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: moveUp 6s linear infinite;
+            z-index: 1; /* Agar di belakang konten */
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes flicker {
+            0%, 100% { background: orange; box-shadow: 0 0 8px 2px rgba(255, 165, 0, 0.7); }
+            50% { background: yellow; box-shadow: 0 0 10px 3px rgba(255, 255, 0, 0.8); }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="balloon-container"></div>
+
+    <audio id="backgroundMusic" loop autoplay>
+        <source src="asset/love1.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="container">
+        <div class="photo-frame">
+            <img src="asset/z7.jpeg" alt="">
+        </div>
+        <h1>Happy Birthday!</h1>
+        <div class="message">
+            <p>Hy <b>Stranger</b> yang paling istimewa, selamat ulang tahun ya. Look at the profile,u look so pretty. Semoga hari ini penuh kejutan indah dan tawa bahagia.</p>
+            <p>i believe ur dreams will come true, always be healthy, n be surrounded by good people whreever u ar.</p>
+        </div>
+
+        <button class="btn-love" onclick="playMusicAndConfetti()">Make a wish dulu dong ❤️</button>
+
+<div class="cake-container" onclick="showSecretMessage()">
+            <div class="cake-bottom">
+                <div class="icing-drip"></div>
+            </div>
+            <div class="cake-top-tier">
+                <div class="icing-drip"></div>
+                <div class="candle"></div>
+                <div class="flame"></div>
+            </div>
+        </div>
+
+        <div id="secretMessage">
+            <p>Selamat ulang tahun lagi, Zalfa Zahiya </p>
+            <p>welcome to 20. i know u want us to stop communicate. i just wnt to say, whtever u do, i can only wish u the best n i dnt wnt to bother u, even though i want to be with u all time but somehow, tht just a dream.</p>
+            <p>hopefully as u grow older, god will also gve u new good things. i wnt to see zalfa i know, with incredible patience, strong enough to facing anything, humble n caring for these around. ur farther, ur mother, n u little brother ar all so proud of u, trust me. im proud of u.</p>
+            <p>i hpe u alwys hppy thre, n may u alwys e given ease in evry step u take. never feel alone, whn u tired of a word tht nt on ur side. remember tht pink doll, love her as i love u forver. im sorry if me didnt mke u hppy, never forgt bout us</p>
+            <p>kalo nanti ternyata bener" ga nemuin yang tepat, merasa gaada yang pas, dan kamu uda ngeliat perubahanku. aku mau jdi last option,
+                aku selalu sayang kamu dan akan selalu sama waktu pertama kali bilang kalo aku sayang kamu, tidak ada yang berubah disini dan akan tetap sama sampai kapanpun.
+                miss u ever n ever.
+            </p>
+            <p>i want to alwys be with u again n i will keep my promise. <b>never stop being urself</b></p>
+            <p>Wish u all the best.</p>
+            <p>Zalfa Zahiya Putri Akhmad l 03 Maret 2006 l</p>
+
+            <p>Dari aku, yang selalu mendoakan kebahagiaanmu. 😊 </p>
+            <b>530.224</b>
+        </div>
+    </div>
+
+<script>
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        let musicPlayed = false;
+
+        // Bikin balon terbang di background
+        function createBalloon() {
+            const container = document.getElementById('balloon-container');
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            balloon.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 80%)`;
+            container.appendChild(balloon);
+            setTimeout(() => balloon.remove(), 10000);
+        }
+        setInterval(createBalloon, 800);
+
+        // FUNGSI KUNCI: Paksa audio jalan di HP
+        function forcePlay() {
+            if (!musicPlayed) {
+                backgroundMusic.volume = 0.9;
+                // Promise play untuk handle browser mobile
+                let playPromise = backgroundMusic.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise.then(_ => {
+                        musicPlayed = true;
+                        console.log("Audio started!");
+                    }).catch(error => {
+                        console.log("Playback failed: " + error);
+                    });
+                }
+            }
+        }
+
+        // Fungsi klik tombol (Make a wish)
+        function playMusicAndConfetti() {
+            forcePlay(); // Panggil fungsi paksa play
+            alert("Terima kasih effortnya zalfa, Pesan yang asli ada di kue.");
+        }
+
+        // Fungsi menampilkan pesan rahasia
+        function showSecretMessage() {
+            const secretMessageDiv = document.getElementById('secretMessage');
+            if (secretMessageDiv.style.display === 'none' || secretMessageDiv.style.display === '') {
+                secretMessageDiv.style.display = 'block';
+                secretMessageDiv.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            } else {
+                secretMessageDiv.style.display = 'none';
+            }
+        }
+
+        // Listener tambahan khusus user HP (sentuhan pertama pada layar langsung buka akses audio)
+        window.addEventListener('touchstart', forcePlay, { once: true });
+        window.addEventListener('click', forcePlay, { once: true });
+
+    </script>
+</body>
+</html>
